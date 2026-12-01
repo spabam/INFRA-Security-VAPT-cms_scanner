@@ -18,6 +18,13 @@ UPSTREAM = ROOT / 'tools/.compat/clusterd-src'
 PYTHON = Path('/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python')
 
 
+
+# Integration tests against the installed component environment: on a host
+# where CMS scanning runs in the vapt-cmsscan container it is not on the host.
+NEEDS_INSTALLED_VENV = unittest.skipUnless(
+    Path("/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python").is_file(),
+    "the installed cms_scanner environment is not on this host")
+
 class ClusterdRuntimeRepairTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -44,6 +51,7 @@ class ClusterdRuntimeRepairTests(unittest.TestCase):
         env['PYTHONDONTWRITEBYTECODE'] = '1'
         return env
 
+    @NEEDS_INSTALLED_VENV
     def test_stdlib_platform_wins_without_breaking_namespaced_package(self):
         self.assertEqual(self.repair().returncode, 0)
         run = subprocess.run([str(PYTHON), '-c',
@@ -89,12 +97,14 @@ class ClusterdRuntimeRepairTests(unittest.TestCase):
         self.assertTrue(all(method == 'GET' for method, _ in requests), requests)
         return run.stdout
 
+    @NEEDS_INSTALLED_VENV
     def test_actual_full_fingerprint_engine_recognizes_positive_http_oracle(self):
         self.assertEqual(self.repair().returncode, 0)
         output = self.scan(True)
         self.assertIn('Matched ', output)
         self.assertIn('Tomcat Manager (version 7.0)', output)
 
+    @NEEDS_INSTALLED_VENV
     def test_actual_engine_does_not_identify_plain_404_responses(self):
         self.assertEqual(self.repair().returncode, 0)
         self.assertIn('No fingerprints found for service tomcat', self.scan(False))

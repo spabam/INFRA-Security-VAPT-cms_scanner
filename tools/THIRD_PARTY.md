@@ -1,3 +1,4 @@
+<!-- Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com -->
 # Third-party open-source tools (possibly modified)
 
 The folders under `tools/` are **open-source tools written by other authors**, bundled here so the
@@ -60,3 +61,4 @@ added comment or blank line:
   obtain permission from its author.
 - GPL-3.0 tools: this copy, with its modifications, is distributed under GPL-3.0; the source is
   this folder.
+<!-- Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com -->

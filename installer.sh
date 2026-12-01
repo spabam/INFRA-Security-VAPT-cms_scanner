@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    printf '%s\n' 'Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com'
+fi
 # VANTAGE_VAPT_CONTAINER_DELEGATION: on a host this project is deployed as
 # its VAPT container (containers/delegate.sh); VAPT_NATIVE_INSTALL=1 forces native.
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
@@ -21,10 +25,6 @@ if [[ "${BASH_SOURCE[0]}" == "$0" && "${1:-}" == "--containers" ]]; then
     if [[ -f "$__vapt_root/containers/install.sh" ]]; then
         exec bash "$__vapt_root/containers/install.sh" "$@"
     fi
-fi
-# Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    printf '%s\n' 'Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com'
 fi
 # VANTAGE_INSTALLER_FRAMEWORK_ENTRY
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then

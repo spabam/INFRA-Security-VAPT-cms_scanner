@@ -13,6 +13,13 @@ REPAIR = SOURCE.split("<<'PY_HUMANFRIENDLY_CLI'\n", 1)[1].split('\nPY_HUMANFRIEN
 UPSTREAM = Path('/home/aiuser/.local/share/vantage/cms_scanner/venv/lib/python3.13/site-packages')
 
 
+
+# Integration tests against the installed component environment: on a host
+# where CMS scanning runs in the vapt-cmsscan container it is not on the host.
+NEEDS_INSTALLED_VENV = unittest.skipUnless(
+    Path("/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python").is_file(),
+    "the installed cms_scanner environment is not on this host")
+
 class HumanfriendlyCLIRepairTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -30,6 +37,7 @@ class HumanfriendlyCLIRepairTests(unittest.TestCase):
     def repair(self):
         return subprocess.run([str(self.python), '-'], input=REPAIR, text=True, capture_output=True)
 
+    @NEEDS_INSTALLED_VENV
     def test_actual_cli_help_and_formatting_work_on_python313(self):
         broken = subprocess.run([str(self.python), '-c', 'import humanfriendly.cli'], text=True, capture_output=True)
         self.assertNotEqual(broken.returncode, 0)
@@ -41,6 +49,7 @@ class HumanfriendlyCLIRepairTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn(expected, run.stdout + run.stderr)
 
+    @NEEDS_INSTALLED_VENV
     def test_actual_command_runner_keeps_quote_and_subprocess_argument_semantics(self):
         self.assertEqual(self.repair().returncode, 0)
         run = subprocess.run([str(self.python), '-c',
@@ -53,6 +62,7 @@ class HumanfriendlyCLIRepairTests(unittest.TestCase):
         self.assertIn("['a b',", run.stdout)
         self.assertIn("'']", run.stdout)
 
+    @NEEDS_INSTALLED_VENV
     def test_idempotence_and_mode(self):
         self.assertEqual(self.repair().returncode, 0)
         first = self.path.read_bytes()
@@ -60,12 +70,14 @@ class HumanfriendlyCLIRepairTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), first)
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o640)
 
+    @NEEDS_INSTALLED_VENV
     def test_unknown_source_shape_is_rejected_without_changes(self):
         self.path.write_bytes(self.path.read_bytes().replace(b'pipes.quote', b'pipes.unexpected'))
         original = self.path.read_bytes()
         self.assertNotEqual(self.repair().returncode, 0)
         self.assertEqual(original, self.path.read_bytes())
 
+    @NEEDS_INSTALLED_VENV
     def test_unknown_package_version_is_rejected_without_changes(self):
         metadata = self.path.parent.parent / 'humanfriendly-10.0.dist-info/METADATA'
         metadata.write_bytes(metadata.read_bytes().replace(b'Version: 10.0', b'Version: 99.0'))
@@ -73,12 +85,14 @@ class HumanfriendlyCLIRepairTests(unittest.TestCase):
         self.assertNotEqual(self.repair().returncode, 0)
         self.assertEqual(original, self.path.read_bytes())
 
+    @NEEDS_INSTALLED_VENV
     def test_linked_cli_is_rejected(self):
         original = self.path.parent / 'original'
         self.path.rename(original)
         self.path.symlink_to(original)
         self.assertNotEqual(self.repair().returncode, 0)
 
+    @NEEDS_INSTALLED_VENV
     def test_installation_repairs_after_fresh_and_retained_tool_paths(self):
         phase = SOURCE.split('phase_install_tools() {', 1)[1].split('phase_package_cmsscan()', 1)[0]
         self.assertLess(phase.index('cms_tool_run "$tool_hook"'), phase.index('cms_repair_humanfriendly_cli'))

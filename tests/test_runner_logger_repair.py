@@ -22,6 +22,13 @@ CONSTANTS = {node.targets[0].id: ast.literal_eval(node.value)
              and node.targets[0].id in ['legacy_cleanup', 'modern_cleanup', 'legacy_redirect', 'modern_redirect']}
 
 
+
+# Integration tests against the installed component environment: on a host
+# where CMS scanning runs in the vapt-cmsscan container it is not on the host.
+NEEDS_INSTALLED_VENV = unittest.skipUnless(
+    Path("/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python").is_file(),
+    "the installed cms_scanner environment is not on this host")
+
 class CMSRunnerLoggerRepairTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -98,17 +105,20 @@ class CMSRunnerLoggerRepairTests(unittest.TestCase):
             self.assertIn('Summary: success=1', log)
         return run
 
+    @NEEDS_INSTALLED_VENV
     def test_delayed_logger_is_joined_before_successful_actual_scan_returns(self):
         self.assertEqual(self.repair().returncode, 0)
         run = self.scan(0)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+    @NEEDS_INSTALLED_VENV
     def test_logger_failure_is_reported_and_changes_success_to_failure(self):
         self.assertEqual(self.repair().returncode, 0)
         run = self.scan(23)
         self.assertEqual(run.returncode, 23, run.stdout + run.stderr)
         self.assertIn('runtime logger failed (status 23)', run.stderr)
 
+    @NEEDS_INSTALLED_VENV
     def test_original_worker_failure_wins_over_logger_failure(self):
         self.assertEqual(self.repair().returncode, 0)
         text = self.runner.read_text()
@@ -122,6 +132,7 @@ class CMSRunnerLoggerRepairTests(unittest.TestCase):
         self.assertEqual(run.returncode, 7, run.stderr)
         self.assertIn('runtime logger failed (status 23)', run.stderr)
 
+    @NEEDS_INSTALLED_VENV
     def test_repair_is_idempotent_and_preserves_mode(self):
         self.assertEqual(self.repair().returncode, 0)
         first = self.runner.read_bytes()

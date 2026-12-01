@@ -23,6 +23,13 @@ HELPER = 'cms_cmsscan_server_wrapper_body() {' + SOURCE.split('cms_cmsscan_serve
 VENV = Path('/home/aiuser/.local/share/vantage/cms_scanner/venv')
 
 
+
+# Integration tests against the installed component environment: on a host
+# where CMS scanning runs in the vapt-cmsscan container it is not on the host.
+NEEDS_INSTALLED_VENV = unittest.skipUnless(
+    Path("/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python").is_file(),
+    "the installed cms_scanner environment is not on this host")
+
 class CMSScanProductionLauncherTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -46,6 +53,7 @@ class CMSScanProductionLauncherTests(unittest.TestCase):
                        'VANTAGE_DISPATCHED=1', 'PYTHONUNBUFFERED=1',
                        'PATH=/usr/bin:/bin', str(self.wrapper)]
 
+    @NEEDS_INSTALLED_VENV
     def test_help_version_and_shell_syntax_do_not_start_application(self):
         self.assertEqual(subprocess.run(['/bin/bash', '-n', str(self.wrapper)]).returncode, 0)
         for argument in ['--help', '--version']:
@@ -55,6 +63,7 @@ class CMSScanProductionLauncherTests(unittest.TestCase):
             self.assertNotIn('Updating WPScan', result.stdout + result.stderr)
             self.assertFalse((self.runtime / 'db.db').exists())
 
+    @NEEDS_INSTALLED_VENV
     def test_literal_launcher_serves_actual_app_db_and_cleanly_stops_without_debug_warning(self):
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', 0))
