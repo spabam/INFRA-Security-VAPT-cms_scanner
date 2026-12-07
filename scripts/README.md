@@ -78,7 +78,7 @@ passwd database and switches identity before creating the environment or
 installing a package:
 
 ```text
-sudo /home/spabam/Dropbox/Public/VANTAGE/VAPT/installer.sh --only WA-SCAN
+sudo /home/spabam/Dropbox/Public/VANTAGE/Security/VAPT/installer.sh --only WA-SCAN
 ```
 
 Pip is always interpreter-bound (`/home/aiuser/.local/share/vantage/cms_scanner/venv/bin/python -m pip`). Managed

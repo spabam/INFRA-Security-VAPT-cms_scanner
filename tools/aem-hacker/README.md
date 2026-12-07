@@ -188,10 +188,10 @@ passwd database, constructs `<aiuser-home>/.venv`, and switches identity before
 creating the environment, installing a package, or running Python:
 
 ```text
-/home/spabam/Dropbox/Public/VANTAGE/VAPT/python-env.sh ensure
-/home/spabam/Dropbox/Public/VANTAGE/VAPT/python-env.sh install path/to/requirements.txt
-/home/spabam/Dropbox/Public/VANTAGE/VAPT/python-env.sh python path/to/script.py
-/home/spabam/Dropbox/Public/VANTAGE/VAPT/python-env.sh pip check
+/home/spabam/Dropbox/Public/VANTAGE/Security/VAPT/python-env.sh ensure
+/home/spabam/Dropbox/Public/VANTAGE/Security/VAPT/python-env.sh install path/to/requirements.txt
+/home/spabam/Dropbox/Public/VANTAGE/Security/VAPT/python-env.sh python path/to/script.py
+/home/spabam/Dropbox/Public/VANTAGE/Security/VAPT/python-env.sh pip check
 ```
 
 Pip is always interpreter-bound (`/home/aiuser/.venv/bin/python -m pip`). Managed
