@@ -25,6 +25,12 @@ install_fingerprinter() {
     mark_failed "$name" "ruby runtime unavailable"
     return 0
   fi
+  # The reviewed bundle (CMSScanner 0.15, Nokogiri 1.19) requires Ruby 3.2+.
+  if ! run_user_cmd ruby -e \
+    'exit(Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.2") ? 0 : 1)'; then
+    mark_failed "$name" "Ruby 3.2 or newer is required by the reviewed bundle"
+    return 0
+  fi
   if ! run_user_cmd gem install --user-install --no-document \
     --version "${FINGERPRINTER_BUNDLER_VERSION}" bundler; then
     mark_failed "$name" \
@@ -82,9 +88,14 @@ PY
     mark_failed "$name" "Gemfile is missing from the staged runtime"
     return 0
   fi
+  # Upstream allows '~> 0.13'; the reviewed lockfile resolves CMSScanner 0.15,
+  # whose Nokogiri, ActiveSupport and concurrent-ruby ranges include the
+  # security fixes that CMSScanner 0.13 excludes.
   if ! run_user_cmd sed -i -E \
-    "s/gem 'cms_scanner', '~> 0\\.13'/gem 'cms_scanner', '~> 0.13.0'/" \
-    "${candidate_src}/Gemfile"; then
+    "s/gem 'cms_scanner', '~> 0\\.1[3-5](\\.0)?'/gem 'cms_scanner', '~> 0.15.0'/" \
+    "${candidate_src}/Gemfile" || \
+    ! run_as_install_user grep -qF "gem 'cms_scanner', '~> 0.15.0'" \
+      "${candidate_src}/Gemfile"; then
     discard_runtime_candidate "${candidate_src}" "${runtime_src}" || true
     mark_failed "$name" "unable to pin Gemfile compatibility constraint"
     return 0

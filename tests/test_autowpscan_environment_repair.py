@@ -72,7 +72,13 @@ class AutoWPScanEnvironmentRepairTests(unittest.TestCase):
         self.assertEqual(self.repair().returncode, 0)
         command, options = self.run_actual_method({'WPSCAN_API_TOKEN': 'fixture-token'})
         self.assertEqual(options['env']['WPSCAN_API_TOKEN'], 'fixture-token')
-        self.assertEqual(command[command.index('--api-token') + 1], 'fixture-token')
+        # The token is a secret: it must never appear in the process argv.
+        self.assertNotIn('--api-token', command)
+        self.assertNotIn('fixture-token', command)
+
+    def test_installer_template_keeps_api_token_out_of_argv(self):
+        template = (ROOT / 'scripts/install/tools/autowpscan.sh').read_text()
+        self.assertNotIn("'--api-token'", template)
 
     def test_idempotence_and_file_mode(self):
         self.assertEqual(self.repair().returncode, 0)

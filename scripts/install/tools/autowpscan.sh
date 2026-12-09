@@ -70,8 +70,9 @@ new_run_wpscan = """def run_wpscan(scan_url, scan_name, tg_chat_id):
         command.extend(['--cache-dir', cache_dir])
     if cookie_jar:
         command.extend(['--cookie-jar', cookie_jar])
-    if _wpscan_api_token:
-        command.extend(['--api-token', _wpscan_api_token])
+    # The optional API token reaches WPScan only through the inherited
+    # WPSCAN_API_TOKEN environment variable, never through argv, where every
+    # local user could read it from the process list.
 
     result = subprocess.run(command, shell=False, capture_output=False)
 
