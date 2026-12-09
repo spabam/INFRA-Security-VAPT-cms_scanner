@@ -47,7 +47,7 @@ class AutoWPScanEnvironmentRepairTests(unittest.TestCase):
                      '_wpscan_api_token': environment.get('WPSCAN_API_TOKEN', '').strip(),
                      'subprocess': SimpleNamespace(run=run),
                      'parse_wpscan_result': lambda path: (0, '6.4', '')}
-        exec(compile(ast.Module(body=[method], type_ignores=[]), str(self.path), 'exec'), namespace)
+        exec(compile(ast.Module(body=[method], type_ignores=[]), str(self.path), 'exec'), namespace)  # nosec B102 -- executes the checked-in AutoWPScan method under test with stubbed dependencies
         with patch.dict(os.environ, environment, clear=True):
             result = namespace['run_wpscan']('http://127.0.0.1/wordpress/', 'fixture', '0')
             self.assertEqual(dict(os.environ), environment)
@@ -70,7 +70,7 @@ class AutoWPScanEnvironmentRepairTests(unittest.TestCase):
 
     def test_actual_method_preserves_configured_api_token(self):
         self.assertEqual(self.repair().returncode, 0)
-        command, options = self.run_actual_method({'WPSCAN_API_TOKEN': 'fixture-token'})
+        command, options = self.run_actual_method({'WPSCAN_API_TOKEN': 'fixture-token'})  # nosec B105 -- dummy fixture token, not a credential
         self.assertEqual(options['env']['WPSCAN_API_TOKEN'], 'fixture-token')
         # The token is a secret: it must never appear in the process argv.
         self.assertNotIn('--api-token', command)

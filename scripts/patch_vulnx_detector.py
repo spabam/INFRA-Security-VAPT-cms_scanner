@@ -121,7 +121,8 @@ def _raw_request_return(
         return False
 
     call = value.value
-    assert isinstance(call, ast.Call)
+    if not isinstance(call, ast.Call):
+        return False
     if len(call.args) != 1 or not _same_expression(call.args[0], expected_argument):
         return False
 

@@ -1,0 +1,464 @@
+# Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com
+# Reviewed SAST findings in the third-party CMS scanners bundled under tools/.
+# Every folder below is an upstream open-source tool (see THIRD_PARTY.md for
+# upstream, base commit and licence). tools/<Tool> is the upstream checkout,
+# .compat/upstream/<Tool> the pristine upstream snapshot the installer diffs
+# against, and .compat/<tool>-src the runtime copy the installer derives from it.
+# Their findings are upstream code, recorded here and reported to the user;
+# they are not edited to silence a finding. One line per tool and rule.
+
+# AutoWPScan (runtime copy)
+B105 .compat/autowpscan-src/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B112 .compat/autowpscan-src/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B113 .compat/autowpscan-src/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/autowpscan-src/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-tainted-env-args .compat/autowpscan-src/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+
+# clusterd (runtime copy)
+B105 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B108 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B110 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B112 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B113 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B311 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B324 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B605 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B607 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1829 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1830 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2015-2296 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2018-18074 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-35195 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-47081 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2026-25645 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+generic-api-key .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-hostname-verifier .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-trust-manager .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.object-deserialization .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.weak-ssl-context .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.xss.jsp.no-scriptlets .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.network.avoid-bind-to-all-interfaces .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-md5 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-sha1 .compat/clusterd-src/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+
+# CMSScan (runtime copy)
+B105 .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B110 .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B113 .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B201 .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B607 .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.express.security.audit.xss.mustache.var-in-script-tag .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-method .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-selector .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.audit.debug-enabled .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.xss.audit.template-unescaped-with-safe .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/cmsscan-src/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+
+# drupwn (runtime copy)
+B108 .compat/drupwn-src/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B110 .compat/drupwn-src/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B311 .compat/drupwn-src/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import .compat/drupwn-src/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+
+# fingerprinter (runtime copy)
+ruby.lang.security.dangerous-subshell .compat/fingerprinter-src/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+ruby.lang.security.weak-hashes-md5 .compat/fingerprinter-src/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+
+# fingerprinter (runtime copy, lockfile copied from scripts/fingerprinter.Gemfile.lock)
+CVE-2026-126348 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126349 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126350 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126351 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126352 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126354 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141524 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141526 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141527 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141528 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141530 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141531 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141532 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141535 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141536 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141537 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141538 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141539 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-35611 .compat/fingerprinter-src/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+
+# AutoWPScan (pristine upstream snapshot)
+B105 .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B112 .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B113 .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B602 .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true .compat/upstream/AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+
+# CMSScan (pristine upstream snapshot)
+B105 .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B110 .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B113 .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B201 .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.express.security.audit.xss.mustache.var-in-script-tag .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-method .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-selector .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.audit.debug-enabled .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.xss.audit.template-unescaped-with-safe .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/upstream/CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+
+# CMSeeK (pristine upstream snapshot)
+B102 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B105 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B113 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B310 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B311 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B602 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B605 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B607 .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dynamic-urllib-use-detected .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.exec-detected .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.dangerous-globals-use .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.unverified-ssl-context .compat/upstream/CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+
+# CMSmap (pristine upstream snapshot)
+B102 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B108 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B310 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B602 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B605 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B607 .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dynamic-urllib-use-detected .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.exec-detected .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true .compat/upstream/CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+
+# WPForce (pristine upstream snapshot)
+
+# WPSeku (pristine upstream snapshot)
+B110 .compat/upstream/WPSeku/** -- third-party WPSeku 9a0f400547a1 (2019-07-15), not modified; reported to the user
+B311 .compat/upstream/WPSeku/** -- third-party WPSeku 9a0f400547a1 (2019-07-15), not modified; reported to the user
+
+# aem-hacker (pristine upstream snapshot)
+B104 .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B105 .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B110 .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B311 .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+python.lang.security.audit.insecure-transport.requests.request-session-http-in-with-context .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+python.requests.security.disabled-cert-validation .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+vantage.curl-tls-verification-disabled .compat/upstream/aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+
+# clusterd (pristine upstream snapshot)
+B105 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B108 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B110 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B311 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B324 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B605 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B607 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1829 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1830 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2015-2296 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2018-18074 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-35195 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-47081 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2026-25645 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+generic-api-key .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-hostname-verifier .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-trust-manager .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.object-deserialization .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.weak-ssl-context .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.xss.jsp.no-scriptlets .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.network.avoid-bind-to-all-interfaces .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-md5 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-sha1 .compat/upstream/clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+
+# drupwn (pristine upstream snapshot)
+B108 .compat/upstream/drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B110 .compat/upstream/drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B311 .compat/upstream/drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import .compat/upstream/drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+
+# fingerprinter (pristine upstream snapshot)
+ruby.lang.security.dangerous-subshell .compat/upstream/fingerprinter/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+ruby.lang.security.weak-hashes-md5 .compat/upstream/fingerprinter/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+
+# joomlavs (pristine upstream snapshot)
+CVE-2018-1000201 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2018-14404 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2018-25032 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-11068 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-13117 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-13118 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-18197 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-5477 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-5815 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-10663 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-26247 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-7595 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-30560 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3517 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3518 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3537 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-41098 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2022-24836 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2022-29181 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-126062 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-126064 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57234 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57235 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57236 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57434 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57435 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57436 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57437 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57438 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79770 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79771 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79772 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-2qc6-mcvw-92cw .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-353f-x4gh-cqq8 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-5w6v-399v-w3cc .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-7rrm-v45f-jp64 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-cgx6-hpwq-fhv5 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-fq42-c5rg-92c2 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-gx8x-g87m-h5q6 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-mrxw-mxhj-p664 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-pxvg-2qj5-37jq .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-r95h-9x8f-r3f7 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-v6gp-9mmm-c6p5 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-vvfq-8hwr-qm4m .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-xc9x-jj77-9p9j .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-xxx9-3xcr-gjj3 .compat/upstream/joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+
+# vbscan (pristine upstream snapshot)
+html.security.audit.insecure-document-method .compat/upstream/vbscan/** -- third-party vbscan 2b1ce48c11b2 (2019-06-16), not modified; reported to the user
+
+# vulnx (pristine upstream snapshot)
+B108 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B110 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B113 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B307 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B311 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B501 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B604 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B605 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B607 .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.eval-detected .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.insecure-transport.requests.request-with-http .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.requests.security.disabled-cert-validation .compat/upstream/vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+
+# vulnx (runtime copy)
+B108 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B110 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B113 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B307 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B311 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B501 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B604 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B605 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B607 .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.eval-detected .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.insecure-transport.requests.request-with-http .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.requests.security.disabled-cert-validation .compat/vulnx-src/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+
+# WPForce (Python 3 runtime copy)
+B105 .compat/wpforce.py -- third-party WPForce b72ec640e6e2 (2021-02-16), not modified; reported to the user
+B110 .compat/wpforce.py -- third-party WPForce b72ec640e6e2 (2021-02-16), not modified; reported to the user
+B310 .compat/wpforce.py -- third-party WPForce b72ec640e6e2 (2021-02-16), not modified; reported to the user
+
+# AutoWPScan (bundled upstream)
+B105 AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B112 AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B113 AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+B602 AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-tainted-env-args AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true AutoWPScan/** -- third-party AutoWPScan 30dec37b53aa (2023-09-06), not modified; reported to the user
+
+# CMSScan (bundled upstream)
+B105 CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B110 CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B113 CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+B201 CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+html.security.audit.insecure-document-method CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.express.security.audit.xss.mustache.var-in-script-tag CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-method CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+javascript.jquery.security.audit.jquery-insecure-selector CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.audit.debug-enabled CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.flask.security.xss.audit.template-unescaped-with-safe CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit CMSScan/** -- third-party CMSScan f060b4b5c5f4 (2021-05-17), not modified; reported to the user
+
+# CMSeeK (bundled upstream)
+B102 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B105 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B113 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B310 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B311 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B602 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B605 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+B607 CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.dynamic-urllib-use-detected CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.exec-detected CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.dangerous-globals-use CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+python.lang.security.unverified-ssl-context CMSeeK/** -- third-party CMSeeK 20f9780d2e68 (2023-07-03), not modified; reported to the user
+
+# CMSmap (bundled upstream)
+B102 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B108 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B310 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B602 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B605 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+B607 CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dangerous-subprocess-use-audit CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.dynamic-urllib-use-detected CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.exec-detected CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+python.lang.security.audit.subprocess-shell-true CMSmap/** -- third-party CMSmap 59dd0e2b3b0c (2018-10-26), not modified; reported to the user
+
+# WPForce (bundled upstream)
+
+# WPSeku (bundled upstream)
+B110 WPSeku/** -- third-party WPSeku 9a0f400547a1 (2019-07-15), not modified; reported to the user
+B311 WPSeku/** -- third-party WPSeku 9a0f400547a1 (2019-07-15), not modified; reported to the user
+
+# aem-hacker (bundled upstream)
+B104 aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B105 aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B110 aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+B311 aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+python.lang.security.audit.insecure-transport.requests.request-session-http-in-with-context aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+python.requests.security.disabled-cert-validation aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+vantage.curl-tls-verification-disabled aem-hacker/** -- third-party aem-hacker 3ce91f217b25 (2021-11-21), not modified; reported to the user
+
+# clusterd (bundled upstream)
+B105 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B108 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B110 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B311 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B324 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B605 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+B607 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1829 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2014-1830 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2015-2296 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2018-18074 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-35195 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2024-47081 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+CVE-2026-25645 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-hostname-verifier clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.crypto.ssl.insecure-trust-manager clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.object-deserialization clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.weak-ssl-context clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+java.lang.security.audit.xss.jsp.no-scriptlets clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.network.avoid-bind-to-all-interfaces clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-md5 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+python.lang.security.insecure-hash-algorithm-sha1 clusterd/** -- third-party clusterd d190b2cbaa93 (2015-11-18), not modified; reported to the user
+
+# drupwn (bundled upstream)
+B108 drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B110 drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+B311 drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+python.lang.security.audit.non-literal-import drupwn/** -- third-party drupwn 818673219d50 (2020-06-18), not modified; reported to the user
+
+# fingerprinter (bundled upstream)
+ruby.lang.security.dangerous-subshell fingerprinter/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+ruby.lang.security.weak-hashes-md5 fingerprinter/** -- third-party fingerprinter e0078b45edd6 (2025-09-17), not modified; reported to the user
+
+# fingerprinter (bundled upstream, lockfile copied from scripts/fingerprinter.Gemfile.lock)
+CVE-2026-126348 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126349 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126350 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126351 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126352 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-126354 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141524 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141526 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141527 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141528 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141530 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141531 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141532 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141535 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141536 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141537 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141538 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-141539 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+CVE-2026-35611 fingerprinter/Gemfile.lock -- addressable 2.8.10 in the Fingerprinter lockfile: no fixed release is installable, opt_parse_validator 1.10.1 (latest, required by cms_scanner 0.15.0, latest) requires addressable < 2.9; reported to the user
+
+# joomlavs (bundled upstream)
+CVE-2018-1000201 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2018-14404 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2018-25032 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-11068 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-13117 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-13118 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-18197 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-5477 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2019-5815 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-10663 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-26247 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2020-7595 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-30560 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3517 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3518 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-3537 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2021-41098 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2022-24836 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2022-29181 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-126062 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-126064 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57234 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57235 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57236 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57434 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57435 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57436 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57437 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-57438 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79770 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79771 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+CVE-2026-79772 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-2qc6-mcvw-92cw joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-353f-x4gh-cqq8 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-5w6v-399v-w3cc joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-7rrm-v45f-jp64 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-cgx6-hpwq-fhv5 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-fq42-c5rg-92c2 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-gx8x-g87m-h5q6 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-mrxw-mxhj-p664 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-pxvg-2qj5-37jq joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-r95h-9x8f-r3f7 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-v6gp-9mmm-c6p5 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-vvfq-8hwr-qm4m joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-xc9x-jj77-9p9j joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+GHSA-xxx9-3xcr-gjj3 joomlavs/** -- third-party joomlavs eea7500e6047 (2018-07-06), not modified; reported to the user
+
+# vbscan (bundled upstream)
+html.security.audit.insecure-document-method vbscan/** -- third-party vbscan 2b1ce48c11b2 (2019-06-16), not modified; reported to the user
+
+# vulnx (bundled upstream)
+B108 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B110 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B113 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B307 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B311 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B501 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B604 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B605 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+B607 vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.dangerous-system-call-audit vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.eval-detected vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.lang.security.audit.insecure-transport.requests.request-with-http vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user
+python.requests.security.disabled-cert-validation vulnx/** -- third-party vulnx bcf451d20941 (2022-06-10), not modified; reported to the user

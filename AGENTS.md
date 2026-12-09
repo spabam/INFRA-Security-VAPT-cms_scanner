@@ -51,3 +51,5 @@ sudo -u spabam sast -o /home/spabam/Dropbox/Public/VANTAGE/docs/reports/sast-rep
 
 The full rule is "Mandatory SAST check of code changes" in
 `/home/spabam/Dropbox/Public/VANTAGE/AGENTS.md`.
+
+<!-- Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com -->

@@ -240,7 +240,7 @@ class PatchVulnxDetectorTests(unittest.TestCase):
             get=raise_timeout,
         )
         namespace: dict[str, object] = {"requests": fake_requests}
-        exec(
+        exec(  # nosec B102 -- executes the checked-in patched detector source with a fake requests module
             compile(
                 path.read_text(encoding="utf-8"),
                 str(path),

@@ -71,8 +71,8 @@ UPDATE_EXISTING=1; RUN_FULL_DATA_REFRESH=1
         states = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                       and any(isinstance(target, ast.Name) and target.id == "STATES" for target in node.targets))
         namespace = dict(records=records, STATES=states, terminal_operations={}, optional_operations={})
-        exec(compile(ast.Module(body=[reduction], type_ignores=[]), str(ENGINE), "exec"), namespace)
-        count = eval(compile(ast.Expression(warning), str(ENGINE), "eval"), namespace)
+        exec(compile(ast.Module(body=[reduction], type_ignores=[]), str(ENGINE), "exec"), namespace)  # nosec B102 -- executes a statement parsed from the checked-in engine under test
+        count = eval(compile(ast.Expression(warning), str(ENGINE), "eval"), namespace)  # nosec B307 -- evaluates an expression parsed from the checked-in engine under test
         return namespace["terminal_operations"], namespace["optional_operations"], count
 
     def test_unrecorded_failure_preserves_native_status_after_later_success(self):

@@ -655,6 +655,7 @@ tor_proxy_is_reachable() {
 
 url_reachable_via_tor() {
   local url="$1"
+  # nosemgrep: vantage.curl-tls-verification-disabled -- reachability probe of the scan target through Tor; authorised targets often use self-signed certificates and only the exit status is used
   curl -kLsS --proxy "${TOR_PROXY_URL}" --max-time 20 --connect-timeout 8 \
     -o /dev/null "${url}" >/dev/null 2>&1
 }
@@ -714,6 +715,7 @@ detect_cms() {
     proxy_args=(--proxy "${TOR_PROXY_URL}")
   fi
 
+  # nosemgrep: vantage.curl-tls-verification-disabled -- fetches the scan target itself to fingerprint its CMS; authorised targets often use self-signed certificates and no credential or trust decision depends on it
   body="$(curl -kLs --max-time 20 --connect-timeout 8 "${proxy_args[@]}" \
     -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' \
     "${target_url}" 2>/dev/null || true)"

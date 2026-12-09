@@ -47,7 +47,7 @@ class WPSekuJSONRepairTests(unittest.TestCase):
         result = self.repair(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         namespace = {'Request': object}
-        exec(compile(path.read_bytes(), str(path), 'exec'), namespace)
+        exec(compile(path.read_bytes(), str(path), 'exec'), namespace)  # nosec B102 -- executes the repaired WPSeku fixture module under test
         tool = namespace['wpusers']()
         tool.send = lambda: SimpleNamespace(content='[{"name":"Náme","slug":"user"}]'.encode())
         self.assertEqual(tool.wpjson(), [('Náme', 'user')])
@@ -69,7 +69,7 @@ class WPSekuJSONRepairTests(unittest.TestCase):
         cls = next(node for node in tree.body if isinstance(node, ast.ClassDef))
         method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == 'wpjson2')
         namespace = {'loads': json.loads, 'Path': lambda *args: 'fixture'}
-        exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), 'exec'), namespace)
+        exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), 'exec'), namespace)  # nosec B102 -- executes the repaired upstream WPSeku method in a private fixture copy
         target = SimpleNamespace(url='fixture', send=lambda **kwargs: SimpleNamespace(
             status_code=200, content=b'<html>ordinary page, not JSON</html>'))
         self.assertEqual(namespace['wpjson2'](target), [])

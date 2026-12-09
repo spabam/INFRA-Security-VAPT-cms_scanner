@@ -77,7 +77,7 @@ class CMSScanProductionLauncherTests(unittest.TestCase):
                 while True:
                     self.assertIsNone(process.poll(), log.read_text())
                     try:
-                        with urlopen('http://127.0.0.1:' + str(port) + '/', timeout=1) as response:
+                        with urlopen('http://127.0.0.1:' + str(port) + '/', timeout=1) as response:  # nosec B310 -- fixed http://127.0.0.1 URL of the local test server
                             self.assertEqual(response.status, 200)
                             self.assertIn(b'CMS', response.read())
                         break
@@ -85,7 +85,7 @@ class CMSScanProductionLauncherTests(unittest.TestCase):
                         if time.monotonic() - started > 25:
                             self.fail('Actual CMS server readiness timed out: ' + log.read_text())
                         time.sleep(.1)
-                with urlopen('http://127.0.0.1:' + str(port) + '/scans', timeout=2) as response:
+                with urlopen('http://127.0.0.1:' + str(port) + '/scans', timeout=2) as response:  # nosec B310 -- fixed http://127.0.0.1 URL of the local test server
                     self.assertEqual(response.status, 200)
                 with sqlite3.connect('file:' + str(self.runtime / 'db.db') + '?mode=ro', uri=True) as db:
                     self.assertTrue(db.execute("SELECT name FROM sqlite_master WHERE name='cmsscan'").fetchone())
