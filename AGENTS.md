@@ -19,6 +19,13 @@ of each script and document they cover, bundled upstream text included: keep the
 passing.
 <!-- Copyrights to Andrea Bodei 2026-2036 www.andreabodei.com -->
 
+## VANTAGE workspace ownership
+
+Every file, directory and symbolic link in the VANTAGE checkout must be owned by
+`spabam:spabam`, including generated and hidden files, ignored paths and Git metadata.
+Run workspace writes as `spabam` whenever possible. After the last write, check both
+owner and group. Correct mismatches without following symbolic links, then verify again.
+
 ## Mandatory SAST check
 
 Every change to a file of code in this module (anything that runs or is
