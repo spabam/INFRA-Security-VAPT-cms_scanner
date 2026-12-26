@@ -2520,7 +2520,8 @@ PY
 
 cms_repair_drupwn_banners() {
   # Only the known upstream welcome literal is rewritten. Validate every
-  # candidate before publishing any change, including the legacy shared CLI.
+  # candidate before publishing any change. CMS tools live only in the isolated
+  # cms_scanner venv, never the shared canonical venv (/home/aiuser/.venv).
   local candidate="" present=0
   for candidate in "$@"; do
     [[ ! -e "$candidate" && ! -L "$candidate" ]] || present=1
@@ -2902,7 +2903,7 @@ cms_installer_is_current() {
     install_drupwn)
       if cms_repair_drupwn_banners \
           "${COMPAT_DIR}/drupwn-src/drupwn" "${VENV_DIR}/bin/drupwn" \
-          "${INSTALL_HOME}/.venv/bin/drupwn" && drupwn_runtime_is_usable; then
+          && drupwn_runtime_is_usable; then
         cms_git_tool_is_current "Drupwn" https://github.com/immunIT/drupwn.git \
           "${TOOLS_DIR}/drupwn" drupwn "${BIN_DIR}/drupwn" && return 0
       else

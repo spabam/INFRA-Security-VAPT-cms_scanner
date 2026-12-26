@@ -89,7 +89,7 @@ PY
     return 0
   fi
   if ! cms_repair_drupwn_banners \
-      "${venv}/bin/drupwn" "${INSTALL_HOME}/.venv/bin/drupwn"; then
+      "${venv}/bin/drupwn"; then
     discard_runtime_candidate "${candidate_src}" "${build_src}" || true
     mark_failed "$name" "unable to validate installed welcome banners"
     return 0
